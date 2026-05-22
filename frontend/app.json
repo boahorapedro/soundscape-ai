@@ -1,0 +1,32 @@
+{
+  "expo": {
+    "name": "SoundScape AI",
+    "slug": "soundscape-ai",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "splash": {
+      "backgroundColor": "#0A0E1A"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.soundscapeai.app",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "O SoundScape AI usa sua localização para criar narrações do seu ambiente urbano."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#0A0E1A"
+      },
+      "package": "com.soundscapeai.app",
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+    },
+    "extra": {
+      "apiUrl": "http://localhost:3000"
+    },
+    "plugins": ["expo-location", "expo-av"]
+  }
+}

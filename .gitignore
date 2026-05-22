@@ -1,0 +1,28 @@
+# Dependências
+node_modules/
+.expo/
+dist/
+
+# Variáveis de ambiente (NUNCA commitar)
+.env
+*.env.local
+
+# Build outputs
+build/
+*.tsbuildinfo
+
+# Logs
+*.log
+npm-debug.log*
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+
+# IDEs
+.vscode/
+.idea/
+
+# Expo
+.expo-shared/
+web-build/
