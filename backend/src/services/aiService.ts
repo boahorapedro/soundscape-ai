@@ -2,8 +2,20 @@ import OpenAI from "openai";
 import { UrbanContext } from "../types";
 
 // Inicializa o cliente da OpenAI (lê OPENAI_API_KEY do ambiente)
-const openai = new OpenAI();
-
+// Lazy initialization — garante que o dotenv já carregou a variável
+let _openai: OpenAI | null = null;
+function getClient(): OpenAI {
+  if (!_openai) {
+    const apiKey = process.env.OPENAI_API_KEY;
+    if (!apiKey) {
+      throw new Error(
+        "OPENAI_API_KEY não encontrada. Verifique se o arquivo .env está na pasta backend/ e contém a chave."
+      );
+    }
+    _openai = new OpenAI({ apiKey });
+  }
+  return _openai;
+}
 /**
  * Gera o texto de narração urbana a partir do contexto coletado.
  *
@@ -49,7 +61,7 @@ ${eventsText}
 
 Gere uma narração fluida, em português, que integre esses elementos de forma natural. Máximo de 4 frases.`;
 
-  const response = await openai.chat.completions.create({
+  const response = await getClient().chat.completions.create({
     model: "gpt-4o-mini",
     messages: [
       { role: "system", content: systemPrompt },
@@ -75,7 +87,7 @@ Gere uma narração fluida, em português, que integre esses elementos de forma 
  * Alternativas: "echo" (masculina), "nova" (feminina suave), "shimmer" (expressiva).
  */
 export async function generateAudio(narration: string): Promise<Buffer> {
-  const response = await openai.audio.speech.create({
+  const response = await getClient().audio.speech.create({
     model: "tts-1",          // tts-1-hd para maior qualidade (mais lento)
     voice: "alloy",
     input: narration,

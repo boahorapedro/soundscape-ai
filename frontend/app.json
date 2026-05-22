@@ -9,7 +9,9 @@
     "splash": {
       "backgroundColor": "#0A0E1A"
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
       "supportsTablet": false,
       "bundleIdentifier": "com.soundscapeai.app",
@@ -22,11 +24,18 @@
         "backgroundColor": "#0A0E1A"
       },
       "package": "com.soundscapeai.app",
-      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION"]
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION"
+      ]
     },
     "extra": {
       "apiUrl": "http://localhost:3000"
     },
-    "plugins": ["expo-location", "expo-av"]
+    "plugins": [
+      "expo-location",
+      "expo-av",
+      "expo-audio"
+    ]
   }
 }

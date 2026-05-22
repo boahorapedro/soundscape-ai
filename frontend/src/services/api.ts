@@ -22,8 +22,8 @@ export async function fetchSoundscape(
   longitude: number
 ): Promise<SoundscapeResponse> {
   const controller = new AbortController();
-  // Timeout de 30 segundos (a geração de áudio pode levar alguns segundos)
-  const timeoutId = setTimeout(() => controller.abort(), 30_000);
+  // Timeout de 80 segundos (a geração de áudio pode levar alguns segundos)
+  const timeoutId = setTimeout(() => controller.abort(), 80_000);
 
   try {
     const response = await fetch(`${API_BASE_URL}/api/soundscape`, {

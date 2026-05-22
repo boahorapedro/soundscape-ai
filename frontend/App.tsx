@@ -33,10 +33,12 @@ const COLORS = {
 
 // ─── Componente: Ondas de Áudio Animadas ──────────────────────────────────────
 function AudioWaves({ isPlaying }: { isPlaying: boolean }) {
-  // Cria 5 barras com animações defasadas
-  const bars = Array.from({ length: 5 }, (_, i) =>
-    useRef(new Animated.Value(0.3)).current
-  );
+  const bar0 = useRef(new Animated.Value(0.3)).current;
+  const bar1 = useRef(new Animated.Value(0.3)).current;
+  const bar2 = useRef(new Animated.Value(0.3)).current;
+  const bar3 = useRef(new Animated.Value(0.3)).current;
+  const bar4 = useRef(new Animated.Value(0.3)).current;
+  const bars = [bar0, bar1, bar2, bar3, bar4];
 
   useEffect(() => {
     const animations = bars.map((bar, i) => {

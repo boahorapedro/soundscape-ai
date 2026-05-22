@@ -20,16 +20,20 @@ router.post("/soundscape", async (req: Request, res: Response) => {
   const startTime = Date.now();
 
   // ─── 1. Validação das coordenadas ─────────────────────────────────────────
-  const { latitude, longitude } = req.body;
+  const { latitude: rawLat, longitude: rawLon } = req.body;
 
-  if (
-    typeof latitude !== "number" ||
-    typeof longitude !== "number" ||
-    latitude < -90 ||
-    latitude > 90 ||
-    longitude < -180 ||
-    longitude > 180
-  ) {
+    // Converte para número caso chegue como string
+    const latitude = Number(rawLat);
+    const longitude = Number(rawLon);
+    
+    if (
+      isNaN(latitude) ||
+      isNaN(longitude) ||
+      latitude < -90 ||
+      latitude > 90 ||
+      longitude < -180 ||
+      longitude > 180
+    ) {
     return res.status(400).json({
       success: false,
       error:
