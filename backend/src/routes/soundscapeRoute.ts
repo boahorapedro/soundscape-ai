@@ -76,11 +76,11 @@ router.post("/soundscape", async (req: Request, res: Response) => {
     });
 
     // ─── 4. Geração da narração via LLM ───────────────────────────────────
-    console.log("[SoundScape] Gerando narração com GPT-4o-mini...");
+    console.log("[SoundScape] Gerando narração com Groq...");
     const narration = await generateNarration(context);
 
     // ─── 5. Conversão texto → áudio via TTS ───────────────────────────────
-    console.log("[SoundScape] Gerando áudio com TTS...");
+    console.log("[SoundScape] Gerando áudio com Groq TTS...");
     const audioBuffer = await generateAudio(narration);
     const audioBase64 = audioBuffer.toString("base64");
 

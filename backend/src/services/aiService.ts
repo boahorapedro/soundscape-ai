@@ -1,26 +1,28 @@
 import OpenAI from "openai";
 import { UrbanContext } from "../types";
 
-// Inicializa o cliente da OpenAI (lê OPENAI_API_KEY do ambiente)
-// Lazy initialization — garante que o dotenv já carregou a variável
-let _openai: OpenAI | null = null;
-function getClient(): OpenAI {
-  if (!_openai) {
-    const apiKey = process.env.OPENAI_API_KEY;
+// Inicializa o cliente do Groq usando a biblioteca OpenAI para compatibilidade de tipagem no TTS
+let _groq: OpenAI | null = null;
+function getGroqClient(): OpenAI {
+  if (!_groq) {
+    const apiKey = process.env.GROQ_API_KEY;
     if (!apiKey) {
       throw new Error(
-        "OPENAI_API_KEY não encontrada. Verifique se o arquivo .env está na pasta backend/ e contém a chave."
+        "GROQ_API_KEY não encontrada. Verifique se o arquivo .env contém a chave."
       );
     }
-    _openai = new OpenAI({ apiKey });
+    _groq = new OpenAI({
+      apiKey,
+      baseURL: "https://api.groq.com/openai/v1",
+    });
   }
-  return _openai;
+  return _groq;
 }
+
 /**
  * Gera o texto de narração urbana a partir do contexto coletado.
  *
- * Usa o gpt-4o-mini, que é rápido, barato e suficiente para
- * gerar roteiros curtos de alta qualidade.
+ * Usa a Groq API com um modelo LLama-3 para geração de texto rápida.
  */
 export async function generateNarration(context: UrbanContext): Promise<string> {
   const { weather, places, events, traffic } = context;
@@ -38,64 +40,64 @@ export async function generateNarration(context: UrbanContext): Promise<string> 
       ? events.map((e) => `- ${e.name}: ${e.time} (${e.type})`).join("\n")
       : "- Nenhum evento especial identificado hoje";
 
-  const systemPrompt = `Você é o SoundScape AI, um narrador urbano que cria experiências sonoras imersivas e contextualizadas para pedestres e moradores urbanos. Seu estilo é:
-- Caloroso, poético e informativo
-- Conciso: máximo de 3 a 4 frases curtas
-- Presente: usa o tempo presente, como se guiasse a pessoa agora
-- Contextualizado: menciona dados reais do ambiente de forma natural
-- Em português brasileiro
+  const systemPrompt = `Você é o SoundScape AI, um narrador urbano que cria experiências sonoras imersivas e contextualizadas para pedestres. 
+Seu estilo é:
+- Caloroso, poético, informativo e acolhedor.
+- Conciso: máximo de 3 a 4 frases curtas.
+- Presente: use o tempo presente, guiando a pessoa no agora.
+- Fiel à realidade (SEM ALUCINAÇÕES): Integre estritamente os dados reais do ambiente fornecidos. NÃO invente eventos, clima ou lugares que não estão nos dados. Se algo estiver vazio, não mencione ou adapte de forma neutra.
+- Em português brasileiro natural, fluido e sem termos muito técnicos.
 
-Evite listas. Evite termos técnicos. Fale como se fosse um guia amigável sussurrando no ouvido do ouvinte.`;
+Sua narração deve soar como um guia invisível e amigável caminhando ao lado do usuário, narrando o que está ao seu redor agora com base exclusivamente nos dados de Clima, Tráfego, Locais e Eventos.`;
 
   const userPrompt = `Crie uma narração ambiente para uma pessoa que está agora em ${weather.cityName}.
 
-DADOS DO AMBIENTE:
+DADOS EXCLUSIVOS DO AMBIENTE:
 Clima: ${weather.description}, ${weather.temperature}°C, umidade ${weather.humidity}%, vento a ${weather.windSpeed} km/h
 Tráfego: ${traffic.description}
 
-PONTOS DE INTERESSE PRÓXIMOS:
+PONTOS DE INTERESSE PRÓXIMOS REAIS:
 ${placesText}
 
-EVENTOS LOCAIS:
+EVENTOS LOCAIS CONFIRMADOS:
 ${eventsText}
 
-Gere uma narração fluida, em português, que integre esses elementos de forma natural. Máximo de 4 frases.`;
+Gere uma narração fluida, em português brasileiro, integrando esses elementos. Atenha-se estritamente aos dados acima e limite a resposta a no máximo 4 frases.`;
 
-  const response = await getClient().chat.completions.create({
-    model: "gpt-4o-mini",
+  const response = await getGroqClient().chat.completions.create({
+    model: "llama-3.3-70b-versatile", // Modelo via Groq atualizado
     messages: [
       { role: "system", content: systemPrompt },
       { role: "user", content: userPrompt },
     ],
     max_tokens: 300,
-    temperature: 0.8, // Um pouco de criatividade para narrações variadas
+    temperature: 0.6,
   });
 
   const narration = response.choices[0]?.message?.content?.trim();
   if (!narration) {
-    throw new Error("A LLM não retornou um texto de narração.");
+    throw new Error("A LLM (Groq) não retornou um texto de narração.");
   }
 
-  console.log("[AI] Narração gerada:", narration);
+  console.log("[AI] Narração gerada via Groq:", narration);
   return narration;
 }
 
 /**
- * Converte o texto de narração em áudio MP3 usando a API TTS da OpenAI.
+ * Converte o texto de narração em áudio WAV usando a API TTS do Groq.
  *
- * Voz "alloy": neutra, clara e agradável — ideal para narrações urbanas.
- * Alternativas: "echo" (masculina), "nova" (feminina suave), "shimmer" (expressiva).
+ * NOTA: A API de TTS do Groq atualmente é otimizada para inglês/árabe e
+ * utiliza o modelo Orpheus, suportando apenas o formato 'wav'.
  */
 export async function generateAudio(narration: string): Promise<Buffer> {
-  const response = await getClient().audio.speech.create({
-    model: "tts-1",          // tts-1-hd para maior qualidade (mais lento)
-    voice: "alloy",
+  const response = await getGroqClient().audio.speech.create({
+    model: "canopylabs/orpheus-v1-english", // Único modelo de TTS inglês disponível no Groq
+    voice: "autumn",                        // Voz feminina disponível
     input: narration,
-    response_format: "mp3",
-    speed: 0.95,             // Levemente mais devagar para melhor compreensão
+    response_format: "wav" as any,          // Groq TTS suporta 'wav' no momento
   });
 
-  // Converte a resposta streaming em Buffer para enviar ao cliente
+  // Converte a resposta streaming em Buffer
   const arrayBuffer = await response.arrayBuffer();
   return Buffer.from(arrayBuffer);
 }

@@ -17,9 +17,9 @@ Backend Node.js
     ├── Google Places API  → pontos de interesse
     └── Mock Service       → tráfego e eventos
     ↓
-OpenAI GPT-4o-mini → texto narrativo
+Groq Llama 3 (70b) → texto narrativo
     ↓
-OpenAI TTS (voz Alloy) → áudio MP3
+Groq TTS (voz Autumn via Orpheus) → áudio WAV
     ↓
 App → reprodução com expo-av
 ```
@@ -39,7 +39,7 @@ soundscape-ai/
 │   │   │   ├── weatherService.ts    # OpenWeatherMap
 │   │   │   ├── placesService.ts     # Google Places
 │   │   │   ├── mockUrbanService.ts  # Tráfego e eventos (mock)
-│   │   │   └── aiService.ts         # OpenAI LLM + TTS
+│   │   │   └── aiService.ts         # Groq LLM + TTS
 │   │   ├── types/
 │   │   │   └── index.ts      # Interfaces TypeScript
 │   │   └── utils/
@@ -70,7 +70,7 @@ soundscape-ai/
 - Node.js 18+
 - npm ou yarn
 - Expo CLI (`npm install -g expo-cli`)
-- Conta na [OpenAI Platform](https://platform.openai.com/) (obrigatório)
+- Conta no [Groq Cloud](https://console.groq.com/) (obrigatório)
 - Conta no [OpenWeatherMap](https://openweathermap.org/api) (opcional — tem mock)
 - Conta no [Google Cloud](https://console.cloud.google.com/) com Places API (opcional — tem mock)
 
@@ -130,7 +130,7 @@ Escaneie o QR Code com o **Expo Go** (Android/iOS) ou use um emulador.
 
 | Variável | Obrigatória | Descrição |
 |---|---|---|
-| `OPENAI_API_KEY` | ✅ Sim | Chave da OpenAI (GPT-4o-mini + TTS) |
+| `GROQ_API_KEY` | ✅ Sim | Chave do Groq (Llama-3 + Groq TTS) |
 | `OPENWEATHER_API_KEY` | ⚠️ Opcional | Clima real (usa mock se ausente) |
 | `GOOGLE_PLACES_API_KEY` | ⚠️ Opcional | POIs reais (usa mock se ausente) |
 | `PORT` | ❌ Não | Porta do servidor (padrão: 3000) |
@@ -145,8 +145,8 @@ Escaneie o QR Code com o **Expo Go** (Android/iOS) ou use um emulador.
 | Localização | expo-location |
 | Reprodução de Áudio | expo-av |
 | Backend | Node.js + Express + TypeScript |
-| LLM | OpenAI GPT-4o-mini |
-| Text-to-Speech | OpenAI TTS (voz Alloy) |
+| LLM | Groq Llama 3 (70b) |
+| Text-to-Speech | Groq TTS (voz Autumn via Orpheus) |
 | Clima | OpenWeatherMap API |
 | Pontos de Interesse | Google Places API |
 
