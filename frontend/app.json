@@ -30,7 +30,7 @@
       ]
     },
     "extra": {
-      "apiUrl": "http://localhost:3000"
+      "apiUrl": "https://soundscape-ai.onrender.com/"
     },
     "plugins": [
       "expo-location",
