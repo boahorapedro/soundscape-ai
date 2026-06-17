@@ -36,6 +36,9 @@
       "expo-location",
       "expo-av",
       "expo-audio"
-    ]
+    ],
+    "web": {
+      "bundler": "metro"
+    }
   }
 }
