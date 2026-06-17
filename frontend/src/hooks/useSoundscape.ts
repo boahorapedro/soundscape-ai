@@ -61,7 +61,7 @@ export function useSoundscape() {
 
       const { createAudioPlayer } = require("expo-audio");
       const player = createAudioPlayer({
-        uri: `data:audio/mp3;base64,${data.audioBase64}`,
+        uri: `data:audio/wav;base64,${data.audioBase64}`,
       });
 
       playerRef.current = player;

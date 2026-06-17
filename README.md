@@ -153,9 +153,19 @@ Escaneie o QR Code com o **Expo Go** (Android/iOS) ou use um emulador.
 ---
 
 ## 👥 Equipe
+- 
+- 
+- 
+- 
+- 
+- 
+- 
+- 
 
 Projeto desenvolvido para a disciplina de **Tendências, Mídia e Interação**  
-Universidade Federal de Pernambuco — 2025
+
+
+Universidade Federal de Pernambuco — 2026
 
 ---
 
