@@ -30,7 +30,7 @@
       ]
     },
     "extra": {
-      "apiUrl": "https://soundscape-ai.onrender.com/"
+      "apiUrl": "https://soundscape-ai.onrender.com"
     },
     "plugins": [
       "expo-location",
